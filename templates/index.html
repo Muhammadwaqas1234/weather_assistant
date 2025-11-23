@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather AI Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🌦 Weather Assistant</h2>
+        <div class="info-box">
+            <p>Get real-time weather updates and forecasts worldwide. Ask about temperature, rain, sun, storms, or weekly forecasts.</p>
+            <h3>Try asking:</h3>
+            <ul class="examples">
+                <li>🌤️ <strong>What’s the weather today in New York?</strong></li>
+                <li>☔ <strong>Will it rain tomorrow in London?</strong></li>
+                <li>🌡️ <strong>Current temperature in Tokyo</strong></li>
+                <li>⛅ <strong>Weather forecast for Paris this week</strong></li>
+                <li>🌪️ <strong>Is there a storm warning in Miami?</strong></li>
+            </ul>
+            <div class="note">⚠️ I only answer weather-related questions!</div>
+        </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-area">
+        <div id="messages" class="messages"></div>
+        <div class="input-bar">
+            <input id="userInput" placeholder="Ask about weather..." />
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* ---------------- GLOBAL ---------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body, html { height: 100%; font-family: "Inter", Arial, sans-serif; background: #f5f7fb; }
+
+/* ---------------- CONTAINER ---------------- */
+.container { display: flex; height: 100vh; overflow: hidden; }
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+    width: 280px;
+    background: #0d0840;
+    color: #fff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: sidebarFade 0.8s ease forwards;
+}
+
+@keyframes sidebarFade { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+.sidebar h2 { font-size: 24px; margin-bottom: 10px; }
+
+.info-box {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.info-box p { font-size: 14.5px; line-height: 1.6; color: #d0d0f5; }
+.info-box h3 { font-size: 16px; color: #fff; margin-bottom: 10px; }
+.examples { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 8px; }
+.examples li {
+    background: rgba(255,255,255,0.15);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    transition: transform 0.3s, background 0.3s;
+}
+.examples li:hover { background: rgba(255,255,255,0.25); transform: scale(1.03); cursor: default; }
+
+.note { font-size: 13px; color: #ffe4b5; font-weight: 500; }
+
+/* ---------------- CHAT AREA ---------------- */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f5f7fb;
+}
+
+.messages {
+    flex: 1;
+    padding: 20px 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.msg {
+    max-width: 70%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideFadeIn 0.4s forwards;
+}
+
+@keyframes slideFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.user { background: #09ede2; margin-left: auto; border-bottom-right-radius: 2px; color: #000; }
+.bot { background: #e8ebff; border-bottom-left-radius: 2px; color: #000; }
+
+/* Scrollbar */
+.messages::-webkit-scrollbar { width: 8px; }
+.messages::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 10px; }
+
+/* ---------------- INPUT BAR ---------------- */
+.input-bar {
+    display: flex;
+    padding: 15px 20px;
+    background: white;
+    border-top: 1px solid #ddd;
+}
+
+.input-bar input {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    outline: none;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.input-bar input:focus { border-color: #09ede2; box-shadow: 0 0 8px rgba(9,237,226,0.4); }
+
+.input-bar button {
+    margin-left: 10px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #0d0840;
+    color: white;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+.input-bar button:hover { background: #160d60; }
+
+/* Button ripple effect */
+.input-bar button:after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    top: 50%;
+    left: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    transition: width 0.3s ease, height 0.3s ease;
+}
+.input-bar button:active:after {
+    width: 120px;
+    height: 120px;
+    transition: 0s;
+}
+
+/* ---------------- TYPING INDICATOR ---------------- */
+.typing {
+    display: flex;
+    gap: 5px;
+}
+.typing span {
+    width: 8px; height: 8px;
+    background: #555;
+    border-radius: 50%;
+    animation: bounce 0.6s infinite alternate;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+/* ---------------- MOBILE ---------------- */
+@media (max-width: 768px) { .sidebar { display: none; } }
