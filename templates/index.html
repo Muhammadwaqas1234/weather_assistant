@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -11,30 +13,51 @@
 <div class="container">
 
     <!-- Sidebar -->
-    <div class="sidebar">
-        <h2>🌦 Weather Assistant</h2>
-        <div class="info-box">
-            <p>Get real-time weather updates and forecasts worldwide. Ask about temperature, rain, sun, storms, or weekly forecasts.</p>
-            <h3>Try asking:</h3>
-            <ul class="examples">
-                <li>🌤️ <strong>What’s the weather today in New York?</strong></li>
-                <li>☔ <strong>Will it rain tomorrow in London?</strong></li>
-                <li>🌡️ <strong>Current temperature in Tokyo</strong></li>
-                <li>⛅ <strong>Weather forecast for Paris this week</strong></li>
-                <li>🌪️ <strong>Is there a storm warning in Miami?</strong></li>
-            </ul>
-            <div class="note">⚠️ I only answer weather-related questions!</div>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </div>
+            <div>
+                <h2>Weather Assistant</h2>
+                <p>Agentic AI · live data</p>
+            </div>
         </div>
-    </div>
+
+        <p class="intro">Real-time weather for any city, answered by a tool-using LLM agent running locally on Ollama.</p>
+
+        <h3 class="side-label">Try asking</h3>
+        <div class="examples">
+            <button class="chip" onclick="useExample(this)">What's the weather today in New York?</button>
+            <button class="chip" onclick="useExample(this)">Current temperature in Tokyo</button>
+            <button class="chip" onclick="useExample(this)">Is it raining in London right now?</button>
+            <button class="chip" onclick="useExample(this)">How humid is it in Dubai?</button>
+        </div>
+
+        <div class="side-foot">
+            <div class="pill" id="statusPill"><i></i><span id="statusText">Checking…</span></div>
+            <p class="note">Weather questions only — that's my specialty.</p>
+        </div>
+    </aside>
 
     <!-- Chat Area -->
-    <div class="chat-area">
-        <div id="messages" class="messages"></div>
-        <div class="input-bar">
-            <input id="userInput" placeholder="Ask about weather..." />
-            <button id="sendBtn">Send</button>
+    <main class="chat-area">
+        <div id="messages" class="messages">
+            <div class="welcome" id="welcome">
+                <div class="welcome-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0 0-9h-1.8A7 7 0 1 0 4 14.5"/><path d="M8 19h.01M12 21h.01M16 21h.01M10 23h.01M14 23h.01"/></svg>
+                </div>
+                <h3>Ask me about the weather, anywhere</h3>
+                <p>I detect the city, call a live weather API, and answer in plain language — temperature, conditions, humidity, and wind.</p>
+            </div>
         </div>
-    </div>
+        <div class="input-bar">
+            <input id="userInput" placeholder="Ask about weather…" autocomplete="off" />
+            <button id="sendBtn" aria-label="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+            </button>
+        </div>
+    </main>
 
 </div>
 
